@@ -4,6 +4,7 @@ import { excerciseOptions, fetchData } from '../utils/fetchData'
 import ExcerciseCard from './ExcerciseCard'
 
 
+
 const Excercise = ({excercises,setExcercises,bodyPart}) => {
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -15,26 +16,35 @@ const Excercise = ({excercises,setExcercises,bodyPart}) => {
     window.scrollTo({ top: 1450, behavior: 'smooth' })
   }
 
-  useEffect(()=>{
-    const fetchExcercisesData=async ()=>{
-      let excercisesData=[];
+useEffect(() => {
+  const fetchExcercisesData = async () => {
+    let excercisesData = [];
 
-      if(bodyPart==='all'){
-        excercisesData=await  fetchData('https://exercisedb.p.rapidapi.com/exercises',excerciseOptions);
-      }else{
-        excercisesData=await  fetchData(`https://exercisedb.p.rapidapi.com/exercises/bodyPart/${bodyPart}`,excerciseOptions);
-      }
-
-      setExcercises(excercisesData);
+    if (bodyPart === "all") {
+      excercisesData = await fetchData(
+        "https://exercisedb.p.rapidapi.com/exercises",
+        excerciseOptions
+      );
+    } else {
+      excercisesData = await fetchData(
+        `https://exercisedb.p.rapidapi.com/exercises/bodyPart/${bodyPart}`,
+        excerciseOptions
+      );
     }
-    fetchExcercisesData();
 
-  },[bodyPart])
+    console.log("Fetched excercisesData:", excercisesData);
+    setExcercises(excercisesData);
+  };
+  fetchExcercisesData();
+}, [bodyPart]);
+
 
   
 const startIndex = (currentPage - 1) * excercisesPerPage;
 const endIndex = startIndex + excercisesPerPage;
-const displayedExcercises = excercises.slice(startIndex, endIndex);
+const displayedExcercises = Array.isArray(excercises)
+  ? excercises.slice(startIndex, endIndex)
+  : [];
 
   return (
     <Box id='excercises' sx={{marginTop:{lg:'20px'}}} p='20px'>

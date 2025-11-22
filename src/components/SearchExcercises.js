@@ -7,18 +7,18 @@ const SearchExcercises = ({ setExcercises, bodyPart, setBodyPart }) => {
   const [search, setSearch] = useState("");
   const [bodyParts, setBodyParts] = useState([]);
 
-  useEffect(() => {
-    const fetchExcerciseData = async () => {
-      const bodyPartsData = await fetchData(
-        "https://exercisedb.p.rapidapi.com/exercises/bodyPartList",
-        excerciseOptions
-      );
+useEffect(() => {
+  const fetchExcerciseData = async () => {
+    const bodyPartsData = await fetchData(
+      "https://exercisedb.p.rapidapi.com/exercises/bodyPartList",
+      excerciseOptions
+    );
+    setBodyParts(["all", ...(Array.isArray(bodyPartsData) ? bodyPartsData : [])]);
+  };
 
-      setBodyParts(["all", ...bodyPartsData]);
-    };
+  fetchExcerciseData();
+}, []);
 
-    fetchExcerciseData();
-  }, []);
 
   const handleSearch = async () => {
     if (search) {
